@@ -14,7 +14,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   class WatermelonKatanaStorage {
     static domain = globalThis.__hostOrigin || "https://watermelonkatana.onrender.com";
-    static project = globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/").[3] : '';
+    static project = globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : '';
 
     constructor(id) {
       if (typeof id !== "string" || !/^[\w-]{1,64}$/.test(id)) {
