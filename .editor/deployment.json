@@ -4,6 +4,7 @@
   "branch": "main",
   "commit": "latest",
   "path": "/",
+  "usePeerServer": false,
   "repo": {
     "owner": "DragonFireGames",
     "name": "WatermelonKatana-Storage-Test"

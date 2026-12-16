@@ -6,6 +6,9 @@ const WatermelonKatanaStorage = require("./public/wkstorage.js");
 const project = JSON.parse(fs.readFileSync('.editor/project.json', 'utf8'));
 console.log("Project is: "+project.id);
 
+console.log("Which should be the same as: "+WatermelonKatanaStorage.project);
+console.log("Running on domain: "+WatermelonKatanaStorage.domain);
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
