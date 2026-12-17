@@ -14,7 +14,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   class WatermelonKatanaStorage {
     static domain = globalThis.__hostOrigin || "https://watermelonkatana.onrender.com";
-    static project = 'test-project'//globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : '';
+    static project = globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : 'test-project';
 
     static async getAuth() {
       const res = await fetch(this.domain+"/api/auth/check");
