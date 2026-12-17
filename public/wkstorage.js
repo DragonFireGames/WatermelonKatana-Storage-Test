@@ -47,12 +47,10 @@
     }
 
     constructor(id) {
+      id = id || this.constructor.project;
       if (typeof id !== "string" || !/^[\w-]{1,64}$/.test(id)) {
-        throw new Error(
-          'WatermelonKatanaStorage id must be 1-64 characters and contain only letters, numbers, "_" or "-".'
-        );
+        throw new Error('WatermelonKatanaStorage id must be 1-64 characters and contain only letters, numbers, "_" or "-".');
       }
-
       this.id = id;
     }
 
