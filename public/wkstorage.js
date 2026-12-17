@@ -14,7 +14,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   class WatermelonKatanaStorage {
     static domain = globalThis.__hostOrigin || "https://watermelonkatana.onrender.com";
-    static project = globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : '';
+    static project = 'test-project'//globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : '';
 
     static async getAuth() {
       const res = await fetch(this.domain+"/api/auth/check");
@@ -24,11 +24,9 @@
 
     static getAlphanumericId(len = 16, alphabet) {
       var characters = alphabet || "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      result = []
+      result = [];
       for (i = 0; i < len; i++) {
-        result.push(
-            characters.charAt(Math.floor(62 * Math.random()))
-        );
+        result.push(characters.charAt(Math.floor(characters.length * Math.random())));
       }
       return result.join("");
     };
