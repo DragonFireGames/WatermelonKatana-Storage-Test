@@ -16,6 +16,36 @@
     static domain = globalThis.__hostOrigin || "https://watermelonkatana.onrender.com";
     static project = globalThis.__hostURL ? new URL(globalThis.__hostURL).pathname.split("/")[3] : '';
 
+    static async getAuth() {
+      const res = await fetch(this.domain+"/api/auth/check");
+      const auth = await res.json();
+      return auth;
+    };
+
+    static getAlphanumericId(len = 16, alphabet) {
+      var characters = alphabet || "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      result = []
+      for (i = 0; i < len; i++) {
+        result.push(
+            characters.charAt(Math.floor(62 * Math.random()))
+        );
+      }
+      return result.join("");
+    };
+
+    static async getUserId() {
+      const auth = await this.getAuth();
+      const accountId = auth.user.id;
+      if (accountId) return "accountUser:" + accountId;
+      const storageKey = "userId";
+      let userId = localStorage.getItem(storageKey);
+      if (!userId) {
+        userId = this.getAlphanumericId();
+        localStorage.setItem(storageKey, userId);
+      }
+      return "localUser:" + userId;
+    }
+
     constructor(id) {
       if (typeof id !== "string" || !/^[\w-]{1,64}$/.test(id)) {
         throw new Error(

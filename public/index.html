@@ -85,9 +85,7 @@
     const tablesElement = document.getElementById("tables");
 
     (async function() {
-      const domain = window.__hostOrigin || "https://watermelonkatana.onrender.com/";
-      const res = await fetch(domain+"/api/auth/check");
-      const auth = await res.json();
+      const auth = await WatermelonKatanaStorage.getAuth();
       const userDiv = document.getElementById("user");
       if (auth.auth) {
         const user = auth.user;
